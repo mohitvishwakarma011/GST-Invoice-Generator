@@ -15,7 +15,7 @@ namespace GI.Application.Features.Clients.Queries.GetClientInvoices
         public async Task<IList<InvoiceListDto>> Handle(GetClientInvoicesQuery request, CancellationToken cancellationToken)
         {
             return await _appDbContext.Invoices.AsNoTracking()
-                        .Where(x => x.UserId == request.UserId && x.ClientId == request.ClientId)
+                        .Where(x => x.UserId == request.UserId && x.ClientId == request.ClientId && x.EntityStatus == EntityStatus.Active)
                             .Select(x => new InvoiceListDto
                             {
                                 InvoiceNumber = x.InvoiceNumber,
